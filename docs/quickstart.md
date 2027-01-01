@@ -18,7 +18,7 @@ export const AndroidInstall = () => {
 export const IosInstall = () => {
   const {siteConfig} = useDocusaurusContext();
   const v = siteConfig.customFields.iosVersion;
-  return <CodeBlock language="swift">{`// Package.swift\ndependencies: [\n    .package(url: "https://github.com/eidkit/eidkit-ios-releases", from: "${v}"),\n],\ntargets: [\n    .target(name: "MyApp", dependencies: ["EidKit"]),\n]`}</CodeBlock>;
+  return <CodeBlock language="swift">{`// Package.swift\ndependencies: [\n    .package(url: "https://github.com/eidkit/eidkit-ios-releases", from: "${v}"),\n],\ntargets: [\n    .target(name: "MyApp", dependencies: [\n        .product(name: "EidKit", package: "eidkit-ios-releases"),\n    ]),\n]`}</CodeBlock>;
 };
 
 # Ghid rapid
@@ -104,7 +104,11 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
-        nfcManager.enableForegroundDispatch(this)
+        try {
+            nfcManager.enableForegroundDispatch(this)
+        } catch (e: CeiError.NfcUnsupported) {
+            // NFC lipsește sau este oprit — cere utilizatorului să îl activeze din Setări
+        }
     }
 
     override fun onPause() {
@@ -138,8 +142,14 @@ Adaugă în `Info.plist` descrierea utilizării și identificatorii AID ai CEI:
 <key>com.apple.developer.nfc.readersession.iso7816.select-identifiers</key>
 <array>
     <string>A0000002471001</string>
+    <string>A000000077030C60000000FE00000500</string>
+    <string>A000000077030C60000000FE0000050000</string>
+    <string>E828BD080FA0000001674544415441</string>
+    <string>E828BD080FD25047656E65726963</string>
 </array>
 ```
+
+Păstrează `A0000002471001` pe prima poziție — SDK-ul se bazează pe faptul că iOS selectează mai întâi acest AID.
 
 SDK-ul afișează automat panoul NFC de sistem la fiecare sesiune — nu este necesară altă configurare UI.
 
@@ -188,7 +198,16 @@ struct MyApp: App {
 </Tabs>
 
 :::note Mod demo
-SDK-ul rulează implicit în **mod demo** — datele citite de pe card sunt anonimizate automat. Ideal pentru dezvoltare și testare fără a expune date reale. Un `licenseToken` este rezervat pentru viitoarea aplicare a licenței — poate fi configurat din timp fără alte modificări.
+SDK-ul rulează implicit în **mod demo**, ideal pentru dezvoltare și testare fără a expune date reale. În modul demo:
+
+- **datele personale text sunt anonimizate** (sexul și naționalitatea rămân vizibile)
+- **fotografia și imaginea semnăturii sunt imagini demonstrative**, chiar dacă nu le-ai solicitat
+- **`result.claim` este întotdeauna `null`** (`nil` pe iOS)
+- **semnarea este simulată** — semnătura și certificatul nu provin de pe card
+
+`result.demoMode` este `true` când rezultatul provine din modul demo.
+
+Utilizarea în producție necesită o licență comercială, contactează [hello@eidkit.ro](mailto:hello@eidkit.ro).
 :::
 
 ## 4. Citește un card
@@ -212,7 +231,7 @@ override fun onNewIntent(intent: Intent) {
         // result.passiveAuth  — întotdeauna prezent
         // result.identity     — nume, CNP, dată de naștere
         // result.personalData — adresă, date document
-        // result.claim        — material criptografic pentru verificare backend
+        // result.claim        — material criptografic pentru verificare backend (null în modul demo)
     }
 }
 ```
@@ -232,7 +251,7 @@ func citesteCard() async throws {
     // result.passiveAuth  — întotdeauna prezent
     // result.identity     — nume, CNP, dată de naștere
     // result.personalData — adresă, date document
-    // result.claim        — material criptografic pentru verificare backend
+    // result.claim        — material criptografic pentru verificare backend (nil în modul demo)
 }
 ```
 

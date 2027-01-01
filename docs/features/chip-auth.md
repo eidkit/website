@@ -24,6 +24,10 @@ Autentificarea pasivă dovedește că datele au fost semnate de MAI. Autentifica
 
 ## Activare
 
+:::note Mod demo
+În modul demo, `result.claim` este întotdeauna `null` (`nil` pe iOS), deci `chipAuthProof` nu este disponibil.
+:::
+
 ### Flux SSO (v2 — cheie server-side)
 
 În fluxul SSO, CA rulează mid-sesiune NFC: SDK-ul suspendă sesiunea, trimite DG14 la server, primește `Q_terminal`, îl relayează cipului — totul cu cardul în contact cu telefonul.
@@ -43,7 +47,7 @@ val reader = EidKit.reader(can = canIntrodusDeutilizator)
 
 val result = reader.read(isoDep)
 val proof = result.claim?.chipAuthProof
-// proof.serverMode == true — d_terminal a rămas pe server
+// proof?.serverMode == true — d_terminal a rămas pe server
 ```
 
 </TabItem>
@@ -61,7 +65,7 @@ let reader = try EidKitSdk.reader(can: canIntrodusDeutilizator)
 
 let result = try await reader.read()
 let proof = result.claim?.chipAuthProof
-// proof.serverMode == true — d_terminal a rămas pe server
+// proof?.serverMode == true — d_terminal a rămas pe server
 ```
 
 </TabItem>
@@ -81,7 +85,7 @@ val result = EidKit.reader(can = canIntrodusDeutilizator)
     .read(isoDep)
 
 val proof = result.claim?.chipAuthProof
-// proof.serverMode == false — cheia a fost generată local
+// proof?.serverMode == false — cheia a fost generată local
 // Trimite proof la propriul backend pentru verificare
 ```
 
@@ -95,7 +99,7 @@ let result = try await EidKitSdk.reader(can: canIntrodusDeutilizator)
     .read()
 
 let proof = result.claim?.chipAuthProof
-// proof.serverMode == false — cheia a fost generată local
+// proof?.serverMode == false — cheia a fost generată local
 // Trimite proof la propriul backend pentru verificare
 ```
 

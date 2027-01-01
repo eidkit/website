@@ -48,7 +48,7 @@ let hash = Data(SHA384.hash(data: documentBytes))
 // hash.count == 48
 
 // 2. Execute the signing session
-let result = try await EidKit.signer(can: userEnteredCan)
+let result = try await EidKitSdk.signer(can: userEnteredCan)
     .sign(hash: hash, signingPin: userEnteredSigningPin)
     .execute()
 
@@ -59,15 +59,19 @@ let result = try await EidKit.signer(can: userEnteredCan)
 </TabItem>
 </Tabs>
 
+:::note Demo mode
+In demo mode, signing is **simulated**: the signature and certificate are test values, do not come from the card and have no legal value, and `result.demoMode` is `true`. On Android, the card is not used at all. On iOS, the card session still runs, so a wrong PIN uses up an attempt.
+:::
+
 ## Embedding the signature in a PDF
 
 `SignResult.signature` is a raw `r||s` value. To embed it in a PDF (PAdES/eIDAS), it must be wrapped in a CMS/PKCS#7 `SignedData` structure together with the certificate.
 
-Options:
-- **EidKit signing service** — set `EidKitConfig.signingServiceUrl` to delegate CMS wrapping, timestamping, and LTV to the EidKit backend (or your own on-premise instance)
-- **DIY** — use Apache PDFBox (Android) or PDFKit/BouncyCastle to build the CMS structure yourself from `result.signature` and `result.certificate`
+The SDK does not do this step. Use Apache PDFBox (Android) or PDFKit/BouncyCastle to build the CMS structure yourself from `result.signature` and `result.certificate`.
 
 ## Progress events
+
+Each event fires **before** its step begins.
 
 <Tabs groupId="platform">
 <TabItem value="android" label="Android (Kotlin)">
@@ -78,9 +82,11 @@ EidKit.signer(can = userEnteredCan)
     .executeFlow(isoDep)
     .collect { event ->
         when (event) {
-            is SignEvent.PaceEstablished -> showStep("Secure channel opened")
-            is SignEvent.PinVerified     -> showStep("PIN accepted")
-            is SignEvent.Done            -> showResult(event.result)
+            is SignEvent.ConnectingToCard -> showStep("Connecting to card…")
+            is SignEvent.EstablishingPace -> showStep("Opening secure channel…")
+            is SignEvent.VerifyingPin     -> showStep("Verifying PIN…")
+            is SignEvent.SigningDocument  -> showStep("Signing document…")
+            is SignEvent.Done             -> showResult(event.result)
         }
     }
 ```
@@ -89,12 +95,15 @@ EidKit.signer(can = userEnteredCan)
 <TabItem value="ios" label="iOS (Swift)">
 
 ```swift
-let result = try await EidKit.signer(can: userEnteredCan)
+let result = try await EidKitSdk.signer(can: userEnteredCan)
     .sign(hash: hash, signingPin: userEnteredSigningPin)
     .execute { event in
         switch event {
-        case .paceEstablished: showStep("Secure channel opened")
-        case .pinVerified:     showStep("PIN accepted")
+        case .connectingToCard: showStep("Connecting to card…")
+        case .establishingPace: showStep("Opening secure channel…")
+        case .verifyingPin:     showStep("Verifying PIN…")
+        case .signingDocument:  showStep("Signing document…")
+        @unknown default: break
         }
     }
 ```

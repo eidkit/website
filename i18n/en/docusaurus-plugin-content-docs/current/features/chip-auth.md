@@ -24,6 +24,10 @@ Passive Authentication proves the data was signed by MAI. Active Authentication 
 
 ## Enabling CA
 
+:::note Demo mode
+In demo mode, `result.claim` is always `null` (`nil` on iOS), so `chipAuthProof` is not available.
+:::
+
 ### SSO flow (v2 — server-side key)
 
 In the SSO flow, CA runs mid-NFC session: the SDK suspends the session, sends DG14 to the server, receives `Q_terminal`, relays it to the chip — all while the card stays on the phone.
@@ -43,7 +47,7 @@ val reader = EidKit.reader(can = userEnteredCan)
 
 val result = reader.read(isoDep)
 val proof = result.claim?.chipAuthProof
-// proof.serverMode == true — d_terminal stayed on the server
+// proof?.serverMode == true — d_terminal stayed on the server
 ```
 
 </TabItem>
@@ -61,7 +65,7 @@ let reader = try EidKitSdk.reader(can: userEnteredCan)
 
 let result = try await reader.read()
 let proof = result.claim?.chipAuthProof
-// proof.serverMode == true — d_terminal stayed on the server
+// proof?.serverMode == true — d_terminal stayed on the server
 ```
 
 </TabItem>
@@ -81,7 +85,7 @@ val result = EidKit.reader(can = userEnteredCan)
     .read(isoDep)
 
 val proof = result.claim?.chipAuthProof
-// proof.serverMode == false — key was generated on-device
+// proof?.serverMode == false — key was generated on-device
 // Send proof to your own backend for verification
 ```
 
@@ -95,7 +99,7 @@ let result = try await EidKitSdk.reader(can: userEnteredCan)
     .read()
 
 let proof = result.claim?.chipAuthProof
-// proof.serverMode == false — key was generated on-device
+// proof?.serverMode == false — key was generated on-device
 // Send proof to your own backend for verification
 ```
 

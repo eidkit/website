@@ -18,7 +18,7 @@ export const AndroidInstall = () => {
 export const IosInstall = () => {
   const {siteConfig} = useDocusaurusContext();
   const v = siteConfig.customFields.iosVersion;
-  return <CodeBlock language="swift">{`// Package.swift\ndependencies: [\n    .package(url: "https://github.com/eidkit/eidkit-ios-releases", from: "${v}"),\n],\ntargets: [\n    .target(name: "MyApp", dependencies: ["EidKit"]),\n]`}</CodeBlock>;
+  return <CodeBlock language="swift">{`// Package.swift\ndependencies: [\n    .package(url: "https://github.com/eidkit/eidkit-ios-releases", from: "${v}"),\n],\ntargets: [\n    .target(name: "MyApp", dependencies: [\n        .product(name: "EidKit", package: "eidkit-ios-releases"),\n    ]),\n]`}</CodeBlock>;
 };
 
 # Quickstart
@@ -104,7 +104,11 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
-        nfcManager.enableForegroundDispatch(this)
+        try {
+            nfcManager.enableForegroundDispatch(this)
+        } catch (e: CeiError.NfcUnsupported) {
+            // NFC is missing or turned off — ask the user to enable it in Settings
+        }
     }
 
     override fun onPause() {
@@ -138,8 +142,14 @@ Add to `Info.plist` the usage description and the CEI AID identifiers:
 <key>com.apple.developer.nfc.readersession.iso7816.select-identifiers</key>
 <array>
     <string>A0000002471001</string>
+    <string>A000000077030C60000000FE00000500</string>
+    <string>A000000077030C60000000FE0000050000</string>
+    <string>E828BD080FA0000001674544415441</string>
+    <string>E828BD080FD25047656E65726963</string>
 </array>
 ```
+
+Keep `A0000002471001` first — the SDK relies on iOS selecting this AID before the others.
 
 The SDK presents the system NFC sheet automatically at each session — no additional UI setup needed.
 
@@ -188,7 +198,16 @@ struct MyApp: App {
 </Tabs>
 
 :::note Demo mode
-The SDK runs in **demo mode** by default — data read from the card is automatically masked. Ideal for development and testing without exposing real personal data. A `licenseToken` is reserved for future licensing enforcement — you can configure it early and your integration will not need to change.
+The SDK runs in **demo mode** by default, ideal for development and testing without exposing real personal data. In demo mode:
+
+- **personal text data is masked** (sex and nationality stay visible)
+- **the face photo and signature image are placeholders**, even if you did not request them
+- **`result.claim` is always `null`** (`nil` on iOS)
+- **signing is simulated** — the signature and certificate do not come from the card
+
+`result.demoMode` is `true` when a result comes from demo mode.
+
+Production use requires a commercial licence, contact [hello@eidkit.ro](mailto:hello@eidkit.ro).
 :::
 
 ## 4. Read a card
@@ -212,7 +231,7 @@ override fun onNewIntent(intent: Intent) {
         // result.passiveAuth  — always present
         // result.identity     — name, CNP, DOB
         // result.personalData — address, document info
-        // result.claim        — proof material for backend verification
+        // result.claim        — proof material for backend verification (null in demo mode)
     }
 }
 ```
@@ -232,7 +251,7 @@ func readCard() async throws {
     // result.passiveAuth  — always present
     // result.identity     — name, CNP, DOB
     // result.personalData — address, document info
-    // result.claim        — proof material for backend verification
+    // result.claim        — proof material for backend verification (nil in demo mode)
 }
 ```
 

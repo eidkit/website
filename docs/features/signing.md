@@ -48,7 +48,7 @@ let hash = Data(SHA384.hash(data: bytesDocument))
 // hash.count == 48
 
 // 2. Execută sesiunea de semnare
-let result = try await EidKit.signer(can: canIntrodusDeutilizator)
+let result = try await EidKitSdk.signer(can: canIntrodusDeutilizator)
     .sign(hash: hash, signingPin: pinSemnareIntrodusDeutilizator)
     .execute()
 
@@ -59,15 +59,19 @@ let result = try await EidKit.signer(can: canIntrodusDeutilizator)
 </TabItem>
 </Tabs>
 
+:::note Mod demo
+În modul demo, semnarea este **simulată**: semnătura și certificatul sunt de test, nu provin de pe card și nu au valoare juridică, iar `result.demoMode` este `true`. Pe Android, cardul nu este folosit deloc. Pe iOS, sesiunea cu cardul rulează, deci un PIN greșit consumă o încercare.
+:::
+
 ## Integrarea semnăturii în PDF
 
 `SignResult.signature` este o valoare `r||s` brută. Pentru a o integra într-un PDF (PAdES/eIDAS), trebuie împachetată într-o structură CMS/PKCS#7 `SignedData` împreună cu certificatul.
 
-Opțiuni:
-- **Serviciu de semnare EidKit** — setează `EidKitConfig.signingServiceUrl` pentru a delega împachetarea CMS, marcarea temporală și LTV către backend-ul EidKit (sau propria instanță on-premise)
-- **Implementare proprie** — folosește Apache PDFBox (Android) sau PDFKit/BouncyCastle pentru a construi structura CMS din `result.signature` și `result.certificate`
+SDK-ul nu face acest pas. Folosește Apache PDFBox (Android) sau PDFKit/BouncyCastle pentru a construi structura CMS din `result.signature` și `result.certificate`.
 
 ## Evenimente de progres
+
+Fiecare eveniment este emis **înainte** de începerea pasului.
 
 <Tabs groupId="platform">
 <TabItem value="android" label="Android (Kotlin)">
@@ -78,9 +82,11 @@ EidKit.signer(can = canIntrodusDeutilizator)
     .executeFlow(isoDep)
     .collect { event ->
         when (event) {
-            is SignEvent.PaceEstablished -> afiseazaPas("Canal securizat deschis")
-            is SignEvent.PinVerified     -> afiseazaPas("PIN acceptat")
-            is SignEvent.Done            -> afiseazaRezultat(event.result)
+            is SignEvent.ConnectingToCard -> afiseazaPas("Se conectează la card…")
+            is SignEvent.EstablishingPace -> afiseazaPas("Se deschide canalul securizat…")
+            is SignEvent.VerifyingPin     -> afiseazaPas("Se verifică PIN-ul…")
+            is SignEvent.SigningDocument  -> afiseazaPas("Se semnează documentul…")
+            is SignEvent.Done             -> afiseazaRezultat(event.result)
         }
     }
 ```
@@ -89,12 +95,15 @@ EidKit.signer(can = canIntrodusDeutilizator)
 <TabItem value="ios" label="iOS (Swift)">
 
 ```swift
-let result = try await EidKit.signer(can: canIntrodusDeutilizator)
+let result = try await EidKitSdk.signer(can: canIntrodusDeutilizator)
     .sign(hash: hash, signingPin: pinSemnareIntrodusDeutilizator)
     .execute { event in
         switch event {
-        case .paceEstablished: afiseazaPas("Canal securizat deschis")
-        case .pinVerified:     afiseazaPas("PIN acceptat")
+        case .connectingToCard: afiseazaPas("Se conectează la card…")
+        case .establishingPace: afiseazaPas("Se deschide canalul securizat…")
+        case .verifyingPin:     afiseazaPas("Se verifică PIN-ul…")
+        case .signingDocument:  afiseazaPas("Se semnează documentul…")
+        @unknown default: break
         }
     }
 ```

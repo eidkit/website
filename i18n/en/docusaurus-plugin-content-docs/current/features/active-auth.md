@@ -15,10 +15,14 @@ Active authentication verifies that the card chip is **genuine and has not been 
 
 1. EidKit generates a random challenge and sends it to the chip
 2. The chip signs the challenge with its internal authentication private key
-3. EidKit verifies the signature against the public key stored in the Document Security Object (SOD)
+3. EidKit verifies the signature against the public key in the authentication certificate read from the card (CE81)
 4. If valid, `result.activeAuth` is `Verified` and `result.claim` includes an `activeAuthProof`
 
-`activeAuthProof` contains the challenge, the chip's signature, and the X.509 certificate — raw cryptographic proof your backend can use for independent verification.
+`activeAuthProof` contains the challenge, the chip's signature, and the X.509 certificate — raw cryptographic proof your backend must verify independently.
+
+:::caution Your backend must verify the proof
+Never treat the presence of `activeAuthProof` as success. Your backend must verify the chip's signature, the certificate and the challenge itself, and reject the request if verification fails. To prevent replay, generate the 48-byte challenge on your server and pass it with `withActiveAuth(nonce)` (`withActiveAuth(nonce:)` on iOS).
+:::
 
 :::note Transport format
 Serialization of `CeiIdentityClaim` into a transport format (JWT, CBOR, etc.) for sending to a backend is planned for a future milestone. For now, the claim is an in-memory object available within the session.
@@ -40,7 +44,7 @@ val result = EidKit.reader(can = userEnteredCan)
 when (result.activeAuth) {
     is ActiveAuthStatus.Verified -> {
         // Chip is genuine
-        val claim = result.claim   // includes activeAuthProof
+        val claim = result.claim   // includes activeAuthProof; null in demo mode
         // Send claim to your backend for verification
     }
     is ActiveAuthStatus.Failed  -> {
@@ -56,7 +60,7 @@ when (result.activeAuth) {
 <TabItem value="ios" label="iOS (Swift)">
 
 ```swift
-let result = try await EidKit.reader(can: userEnteredCan)
+let result = try await EidKitSdk.reader(can: userEnteredCan)
     .withPersonalData(pin: userEnteredPin)
     .withActiveAuth()           // enable active authentication
     .read()
@@ -64,12 +68,16 @@ let result = try await EidKit.reader(can: userEnteredCan)
 switch result.activeAuth {
 case .verified:
     // Chip is genuine
-    let claim = result.claim   // includes activeAuthProof
+    let claim = result.claim   // includes activeAuthProof; nil in demo mode
     // Send claim to your backend for verification
 case .failed:
     // Chip failed active auth — possible clone attempt
+    break
 case .skipped:
     // withActiveAuth() was not called
+    break
+@unknown default:
+    break
 }
 ```
 
@@ -78,16 +86,18 @@ case .skipped:
 
 ## The identity claim
 
-When both passive auth and active auth succeed and identity was read, `result.claim` is a `CeiIdentityClaim` containing:
+When passive auth succeeds and identity was read, `result.claim` is a `CeiIdentityClaim` containing:
 
 | Field | Description |
 |-------|-------------|
 | `identity` | Core identity fields (name, CNP, DOB) |
-| `passiveAuthStatus` | `valid` |
-| `activeAuthProof` | Challenge + chip signature — proves card is genuine |
-| `issuedAt` | Session timestamp |
+| `passiveAuthProof` | SOD + DSC and CSCA certificates — for verifying the MAI signature |
+| `activeAuthProof` | Challenge + chip signature + certificate — proves the card is genuine only once your backend verifies them |
+| `issuedAt` | Session timestamp — Unix milliseconds (`Long`) on Android, `Date` on iOS |
 
-Your backend can verify `activeAuthProof` by checking the chip's signature against the public key from the included certificate.
+In demo mode, `result.claim` is always `null` (`nil` on iOS).
+
+Your backend must verify `activeAuthProof` by checking the chip's signature against the public key from the included certificate.
 
 ## Passive vs active authentication
 

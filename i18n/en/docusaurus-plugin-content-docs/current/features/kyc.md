@@ -33,23 +33,23 @@ val result = EidKit.reader(can = userEnteredCan)
     .read(isoDep)
 
 val identity = result.identity
-// identity.firstName, identity.lastName
-// identity.cnp          — Romanian personal identification number
-// identity.dateOfBirth
-// identity.sex
-// identity.nationality
+// identity?.firstName, identity?.lastName
+// identity?.cnp          — Romanian personal identification number
+// identity?.dateOfBirth
+// identity?.sex
+// identity?.nationality
 
 val personal = result.personalData
-// personal.address      — full Romanian address
-// personal.documentNumber
-// personal.expiryDate
+// personal?.address      — full Romanian address
+// personal?.documentNumber
+// personal?.expiryDate
 ```
 
 </TabItem>
 <TabItem value="ios" label="iOS (Swift)">
 
 ```swift
-let result = try await EidKit.reader(can: userEnteredCan)
+let result = try await EidKitSdk.reader(can: userEnteredCan)
     .withPersonalData(pin: userEnteredPin)
     .read()
 
@@ -71,7 +71,7 @@ let personal = result.personalData
 
 ## Read with photo
 
-Including the face photo adds ~7 seconds to the session. Only request it when needed.
+Including the face photo adds ~7 seconds to the session. Only request it when needed. In demo mode you receive placeholder images.
 
 <Tabs groupId="platform">
 <TabItem value="android" label="Android (Kotlin)">
@@ -93,7 +93,7 @@ result.photo?.let { jpegBytes ->
 <TabItem value="ios" label="iOS (Swift)">
 
 ```swift
-let result = try await EidKit.reader(can: userEnteredCan)
+let result = try await EidKitSdk.reader(can: userEnteredCan)
     .withPersonalData(pin: userEnteredPin)
     .withPhoto()              // DG2 — ~7s
     .withSignatureImage()     // DG7 — ~1.5s (optional)
@@ -110,7 +110,7 @@ if let jpegData = result.photo {
 
 ## Progress events
 
-Use `readFlow` (Android) or the `onEvent` overload (iOS) to drive a wizard UI while the session runs.
+Use `readFlow` (Android) or the `onEvent` overload (iOS) to drive a wizard UI while the session runs. Each event fires **before** its step begins. `EstablishingPace` fires twice when you read personal data, because two PACE channels are opened.
 
 <Tabs groupId="platform">
 <TabItem value="android" label="Android (Kotlin)">
@@ -121,10 +121,15 @@ EidKit.reader(can = userEnteredCan)
     .readFlow(isoDep)
     .collect { event ->
         when (event) {
-            is ReadEvent.PaceEstablished  -> showStep("Secure channel opened")
-            is ReadEvent.PassiveAuthDone  -> showStep("Data verified")
-            is ReadEvent.EDataRead        -> showStep("Identity read")
-            is ReadEvent.Done             -> showResult(event.result)
+            is ReadEvent.ConnectingToCard      -> showStep("Connecting to card…")
+            is ReadEvent.EstablishingPace      -> showStep("Opening secure channel…")
+            is ReadEvent.ReadingPhoto          -> showStep("Reading photo…")
+            is ReadEvent.ReadingSignatureImage -> showStep("Reading signature image…")
+            is ReadEvent.VerifyingPassiveAuth  -> showStep("Verifying data…")
+            is ReadEvent.VerifyingPin          -> showStep("Verifying PIN…")
+            is ReadEvent.ReadingIdentity       -> showStep("Reading identity…")
+            is ReadEvent.VerifyingActiveAuth   -> showStep("Verifying chip…")
+            is ReadEvent.Done                  -> showResult(event.result)
         }
     }
 ```
@@ -133,13 +138,19 @@ EidKit.reader(can = userEnteredCan)
 <TabItem value="ios" label="iOS (Swift)">
 
 ```swift
-let result = try await EidKit.reader(can: userEnteredCan)
+let result = try await EidKitSdk.reader(can: userEnteredCan)
     .withPersonalData(pin: userEnteredPin)
     .read { event in
         switch event {
-        case .paceEstablished:  showStep("Secure channel opened")
-        case .passiveAuthDone:  showStep("Data verified")
-        case .eDataRead:        showStep("Identity read")
+        case .connectingToCard:      showStep("Connecting to card…")
+        case .establishingPace:      showStep("Opening secure channel…")
+        case .readingPhoto:          showStep("Reading photo…")
+        case .readingSignatureImage: showStep("Reading signature image…")
+        case .verifyingPassiveAuth:  showStep("Verifying data…")
+        case .verifyingPin:          showStep("Verifying PIN…")
+        case .readingIdentity:       showStep("Reading identity…")
+        case .verifyingActiveAuth:   showStep("Verifying chip…")
+        @unknown default: break
         }
     }
 ```
@@ -155,6 +166,6 @@ let result = try await EidKit.reader(can: userEnteredCan)
 |--------|---------|
 | `Valid` | Data is genuine — issued by Romanian MAI, not tampered |
 | `Invalid` | Hash or certificate chain verification failed |
-| `Skipped` | Not possible (should not occur in normal operation) |
+| `notSupported` (iOS only) | The SOD could not be read from the card. Android reports the same case as `Invalid` |
 
-If `passiveAuth` is `Valid` and identity was read, `result.claim` is a signed `CeiIdentityClaim` your backend can verify.
+If `passiveAuth` is `Valid` and identity was read, `result.claim` is a `CeiIdentityClaim`. The object itself is not signed: it carries the proof material your backend must verify. In demo mode, `result.claim` is always `null` (`nil` on iOS).

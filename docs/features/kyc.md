@@ -33,23 +33,23 @@ val result = EidKit.reader(can = canIntrodusDeutilizator)
     .read(isoDep)
 
 val identity = result.identity
-// identity.firstName, identity.lastName
-// identity.cnp          — cod numeric personal
-// identity.dateOfBirth
-// identity.sex
-// identity.nationality
+// identity?.firstName, identity?.lastName
+// identity?.cnp          — cod numeric personal
+// identity?.dateOfBirth
+// identity?.sex
+// identity?.nationality
 
 val personal = result.personalData
-// personal.address      — adresă completă
-// personal.documentNumber
-// personal.expiryDate
+// personal?.address      — adresă completă
+// personal?.documentNumber
+// personal?.expiryDate
 ```
 
 </TabItem>
 <TabItem value="ios" label="iOS (Swift)">
 
 ```swift
-let result = try await EidKit.reader(can: canIntrodusDeutilizator)
+let result = try await EidKitSdk.reader(can: canIntrodusDeutilizator)
     .withPersonalData(pin: pinIntrodusDeutilizator)
     .read()
 
@@ -71,7 +71,7 @@ let personal = result.personalData
 
 ## Citire cu fotografie
 
-Includerea fotografiei față adaugă ~7 secunde la sesiune. Solicită-o doar când este necesar.
+Includerea fotografiei față adaugă ~7 secunde la sesiune. Solicită-o doar când este necesar. În modul demo primești imagini demonstrative.
 
 <Tabs groupId="platform">
 <TabItem value="android" label="Android (Kotlin)">
@@ -93,7 +93,7 @@ result.photo?.let { jpegBytes ->
 <TabItem value="ios" label="iOS (Swift)">
 
 ```swift
-let result = try await EidKit.reader(can: canIntrodusDeutilizator)
+let result = try await EidKitSdk.reader(can: canIntrodusDeutilizator)
     .withPersonalData(pin: pinIntrodusDeutilizator)
     .withPhoto()              // DG2 — ~7s
     .withSignatureImage()     // DG7 — ~1.5s (opțional)
@@ -110,7 +110,7 @@ if let jpegData = result.photo {
 
 ## Evenimente de progres
 
-Folosește `readFlow` (Android) sau supraîncărcarea cu `onEvent` (iOS) pentru a actualiza o interfață wizard în timpul sesiunii.
+Folosește `readFlow` (Android) sau supraîncărcarea cu `onEvent` (iOS) pentru a actualiza o interfață wizard în timpul sesiunii. Fiecare eveniment este emis **înainte** de începerea pasului. `EstablishingPace` apare de două ori când citești date personale, pentru că se deschid două canale PACE.
 
 <Tabs groupId="platform">
 <TabItem value="android" label="Android (Kotlin)">
@@ -121,10 +121,15 @@ EidKit.reader(can = canIntrodusDeutilizator)
     .readFlow(isoDep)
     .collect { event ->
         when (event) {
-            is ReadEvent.PaceEstablished  -> afiseazaPas("Canal securizat deschis")
-            is ReadEvent.PassiveAuthDone  -> afiseazaPas("Date verificate")
-            is ReadEvent.EDataRead        -> afiseazaPas("Identitate citită")
-            is ReadEvent.Done             -> afiseazaRezultat(event.result)
+            is ReadEvent.ConnectingToCard      -> afiseazaPas("Se conectează la card…")
+            is ReadEvent.EstablishingPace      -> afiseazaPas("Se deschide canalul securizat…")
+            is ReadEvent.ReadingPhoto          -> afiseazaPas("Se citește fotografia…")
+            is ReadEvent.ReadingSignatureImage -> afiseazaPas("Se citește imaginea semnăturii…")
+            is ReadEvent.VerifyingPassiveAuth  -> afiseazaPas("Se verifică datele…")
+            is ReadEvent.VerifyingPin          -> afiseazaPas("Se verifică PIN-ul…")
+            is ReadEvent.ReadingIdentity       -> afiseazaPas("Se citește identitatea…")
+            is ReadEvent.VerifyingActiveAuth   -> afiseazaPas("Se verifică cipul…")
+            is ReadEvent.Done                  -> afiseazaRezultat(event.result)
         }
     }
 ```
@@ -133,13 +138,19 @@ EidKit.reader(can = canIntrodusDeutilizator)
 <TabItem value="ios" label="iOS (Swift)">
 
 ```swift
-let result = try await EidKit.reader(can: canIntrodusDeutilizator)
+let result = try await EidKitSdk.reader(can: canIntrodusDeutilizator)
     .withPersonalData(pin: pinIntrodusDeutilizator)
     .read { event in
         switch event {
-        case .paceEstablished:  afiseazaPas("Canal securizat deschis")
-        case .passiveAuthDone:  afiseazaPas("Date verificate")
-        case .eDataRead:        afiseazaPas("Identitate citită")
+        case .connectingToCard:      afiseazaPas("Se conectează la card…")
+        case .establishingPace:      afiseazaPas("Se deschide canalul securizat…")
+        case .readingPhoto:          afiseazaPas("Se citește fotografia…")
+        case .readingSignatureImage: afiseazaPas("Se citește imaginea semnăturii…")
+        case .verifyingPassiveAuth:  afiseazaPas("Se verifică datele…")
+        case .verifyingPin:          afiseazaPas("Se verifică PIN-ul…")
+        case .readingIdentity:       afiseazaPas("Se citește identitatea…")
+        case .verifyingActiveAuth:   afiseazaPas("Se verifică cipul…")
+        @unknown default: break
         }
     }
 ```
@@ -155,6 +166,6 @@ let result = try await EidKit.reader(can: canIntrodusDeutilizator)
 |--------|-------------|
 | `Valid` | Datele sunt autentice — emise de MAI, nemodificate |
 | `Invalid` | Verificarea hash-ului sau a lanțului de certificate a eșuat |
-| `Skipped` | Nu a fost posibilă (nu apare în operare normală) |
+| `notSupported` (doar iOS) | SOD-ul nu a putut fi citit de pe card. Android raportează același caz ca `Invalid` |
 
-Dacă `passiveAuth` este `Valid` și identitatea a fost citită, `result.claim` este un `CeiIdentityClaim` semnat pe care backend-ul tău îl poate verifica.
+Dacă `passiveAuth` este `Valid` și identitatea a fost citită, `result.claim` este un `CeiIdentityClaim`. Obiectul în sine nu este semnat: conține materialul criptografic pe care backend-ul tău trebuie să îl verifice. În modul demo, `result.claim` este întotdeauna `null` (`nil` pe iOS).

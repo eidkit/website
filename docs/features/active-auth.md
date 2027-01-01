@@ -15,10 +15,14 @@ Autentificarea activă verifică că cipul cardului este **autentic și nu a fos
 
 1. EidKit generează un challenge aleatoriu și îl trimite cipului
 2. Cipul semnează challenge-ul cu cheia privată de autentificare internă
-3. EidKit verifică semnătura față de cheia publică stocată în Document Security Object (SOD)
+3. EidKit verifică semnătura față de cheia publică din certificatul de autentificare citit de pe card (CE81)
 4. Dacă este validă, `result.activeAuth` este `Verified` și `result.claim` include un `activeAuthProof`
 
-`activeAuthProof` conține challenge-ul, semnătura cipului și certificatul X.509 — material criptografic brut pe care backend-ul tău îl poate folosi pentru verificare independentă.
+`activeAuthProof` conține challenge-ul, semnătura cipului și certificatul X.509 — material criptografic brut pe care backend-ul tău trebuie să îl verifice independent.
+
+:::caution Backend-ul trebuie să verifice dovada
+Nu trata niciodată prezența lui `activeAuthProof` ca pe o reușită. Backend-ul trebuie să verifice singur semnătura cipului, certificatul și challenge-ul, și să respingă cererea dacă verificarea eșuează. Pentru protecție la replay, generează challenge-ul de 48 de octeți pe server și transmite-l cu `withActiveAuth(nonce)` (`withActiveAuth(nonce:)` pe iOS).
+:::
 
 :::note Format de transport
 Serializarea `CeiIdentityClaim` într-un format de transport (JWT, CBOR etc.) pentru transmiterea către backend este planificată într-un milestone viitor. Deocamdată, claim-ul este un obiect în memorie disponibil în cadrul sesiunii.
@@ -40,7 +44,7 @@ val result = EidKit.reader(can = canIntrodusDeutilizator)
 when (result.activeAuth) {
     is ActiveAuthStatus.Verified -> {
         // Cipul este autentic
-        val claim = result.claim   // include activeAuthProof
+        val claim = result.claim   // include activeAuthProof; null în modul demo
         // Trimite claim-ul la backend pentru verificare
     }
     is ActiveAuthStatus.Failed  -> {
@@ -56,7 +60,7 @@ when (result.activeAuth) {
 <TabItem value="ios" label="iOS (Swift)">
 
 ```swift
-let result = try await EidKit.reader(can: canIntrodusDeutilizator)
+let result = try await EidKitSdk.reader(can: canIntrodusDeutilizator)
     .withPersonalData(pin: pinIntrodusDeutilizator)
     .withActiveAuth()           // activează autentificarea activă
     .read()
@@ -64,12 +68,16 @@ let result = try await EidKit.reader(can: canIntrodusDeutilizator)
 switch result.activeAuth {
 case .verified:
     // Cipul este autentic
-    let claim = result.claim   // include activeAuthProof
+    let claim = result.claim   // include activeAuthProof; nil în modul demo
     // Trimite claim-ul la backend pentru verificare
 case .failed:
     // Cipul a eșuat autentificarea activă — posibil atac de clonare
+    break
 case .skipped:
     // withActiveAuth() nu a fost apelat
+    break
+@unknown default:
+    break
 }
 ```
 
@@ -78,16 +86,18 @@ case .skipped:
 
 ## Claim-ul de identitate
 
-Când atât autentificarea pasivă cât și cea activă reușesc și identitatea a fost citită, `result.claim` este un `CeiIdentityClaim` care conține:
+Când autentificarea pasivă reușește și identitatea a fost citită, `result.claim` este un `CeiIdentityClaim` care conține:
 
 | Câmp | Descriere |
 |------|-----------|
 | `identity` | Câmpuri de identitate de bază (nume, CNP, dată de naștere) |
-| `passiveAuthStatus` | `valid` |
-| `activeAuthProof` | Challenge + semnătură cip — dovedește că cardul este autentic |
-| `issuedAt` | Timestamp-ul sesiunii |
+| `passiveAuthProof` | SOD + certificatele DSC și CSCA — pentru verificarea semnăturii MAI |
+| `activeAuthProof` | Challenge + semnătură cip + certificat — dovedește că cardul este autentic doar după ce backend-ul le verifică |
+| `issuedAt` | Timestamp-ul sesiunii — milisecunde Unix (`Long`) pe Android, `Date` pe iOS |
 
-Backend-ul tău poate verifica `activeAuthProof` verificând semnătura cipului față de cheia publică din certificatul inclus.
+În modul demo, `result.claim` este întotdeauna `null` (`nil` pe iOS).
+
+Backend-ul tău trebuie să verifice `activeAuthProof`, controlând semnătura cipului față de cheia publică din certificatul inclus.
 
 ## Autentificare pasivă vs. activă
 
