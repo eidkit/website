@@ -6,8 +6,11 @@ sidebar_position: 10
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
+import SsoPausedNotice from '@site/src/components/SsoPausedNotice';
 
 # EidKit — Security Overview
+
+<SsoPausedNotice />
 
 **Version:** 1.2 · **Date:** June 2026 · **Contact:** hello@eidkit.ro
 

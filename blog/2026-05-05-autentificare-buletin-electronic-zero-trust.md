@@ -16,6 +16,10 @@ keywords:
   - split proof attack eID
 ---
 
+import SsoPausedNotice from '@site/src/components/SsoPausedNotice';
+
+<SsoPausedNotice />
+
 Când un inginer integrează citirea CEI pentru prima dată și vede că autentificarea pasivă verifică datele față de certificatul MAI, iar autentificarea activă confirmă că cipul poate semna un challenge, concluzia naturală este că totul e în ordine. Două verificări independente, amândouă trecute, deci cardul este autentic și datele sunt corecte.
 
 Concluzia este rezonabilă. Și este greșită.

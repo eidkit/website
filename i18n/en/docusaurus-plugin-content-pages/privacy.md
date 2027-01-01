@@ -3,7 +3,11 @@ title: Privacy Policy
 description: Privacy policy for the EidKit Demo app and EidKit SSO service
 ---
 
+import SsoPausedNotice from '@site/src/components/SsoPausedNotice';
+
 # Privacy Policy
+
+<SsoPausedNotice />
 
 *Last updated: June 1, 2026*
 

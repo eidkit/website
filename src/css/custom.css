@@ -1036,3 +1036,11 @@ details[open] .pricing-faq__question::after {
   justify-content: center;
   margin-top: 0.5rem;
 }
+
+/* ── Notice pages (/sso and /pricing while SSO is paused) ─────────────────── */
+
+.notice-page {
+  max-width: 720px;
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+}

@@ -16,6 +16,11 @@ keywords:
   - bonus abuse verified identity
 ---
 
+import SsoOnly from '@site/src/components/SsoOnly';
+import SsoPausedNotice from '@site/src/components/SsoPausedNotice';
+
+<SsoPausedNotice />
+
 Romania's online gambling market is one of the most regulated in Europe. ONJN has issued over 50 Class I licenses, the channelization rate exceeds 90%, and the fines and license revocations of the past year show the regulator is watching closely.
 
 Since July 2025, every Romanian citizen requesting an identity document receives an Electronic Identity Card (CEI) with an NFC chip. This transition changes one concrete thing in the KYC flow of any ONJN-licensed operator — and not all operators are prepared.
@@ -95,7 +100,11 @@ Every subsequent authentication — not just onboarding — produces the same gu
 
 Video KYC solutions cost between $0.33 (Didit) and $1.85 (Sumsub Compliance) per successful verification. An operator with 10,000 new registrations per month pays between $3,300 and $18,500 monthly just for initial KYC.
 
+<SsoOnly>
+
 EidKit SSO costs [€0.25 per successful authentication](https://eidkit.ro/en/pricing) — with a higher assurance level and verified address included. For recurring authentications — repeated logins of the same user — the cost is identical, making the model favorable for operators with frequently active users.
+
+</SsoOnly>
 
 ---
 
@@ -113,4 +122,4 @@ Every month that passes increases the percentage of iGaming platform users who h
 
 ---
 
-If you're an ONJN operator or building for the Romanian iGaming market and want to discuss what a concrete integration looks like, [write to us](mailto:hello@eidkit.ro?subject=EidKit%20iGaming). First integrations benefit from our [pilot program](https://eidkit.ro/en/pricing).
+If you're an ONJN operator or building for the Romanian iGaming market and want to discuss what a concrete integration looks like, [write to us](mailto:hello@eidkit.ro?subject=EidKit%20iGaming).<SsoOnly> First integrations benefit from our [pilot program](https://eidkit.ro/en/pricing).</SsoOnly>

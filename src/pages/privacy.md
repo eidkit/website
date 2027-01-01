@@ -3,7 +3,11 @@ title: Politică de confidențialitate
 description: Politica de confidențialitate pentru aplicația EidKit Demo și serviciul EidKit SSO
 ---
 
+import SsoPausedNotice from '@site/src/components/SsoPausedNotice';
+
 # Politică de confidențialitate
+
+<SsoPausedNotice />
 
 *Ultima actualizare: 1 iunie 2026*
 

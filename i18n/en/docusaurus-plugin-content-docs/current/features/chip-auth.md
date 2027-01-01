@@ -6,8 +6,11 @@ sidebar_position: 4
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
+import SsoPausedNotice from '@site/src/components/SsoPausedNotice';
 
 # Chip Authentication
+
+<SsoPausedNotice />
 
 Chip Authentication (CA, BSI TR-03110) cryptographically binds the MAI-signed identity to the card's physical chip. It is required for any server-side verification flow (SSO).
 

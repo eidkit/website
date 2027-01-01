@@ -1,4 +1,5 @@
 import type { SidebarsConfig } from '@docusaurus/plugin-content-docs';
+import { SSO_ENABLED } from './src/flags';
 
 const sidebars: SidebarsConfig = {
   docsSidebar: [
@@ -8,12 +9,16 @@ const sidebars: SidebarsConfig = {
       label: 'Overview',
     },
     'quickstart',
-    {
-      type: 'category',
-      label: 'SSO',
-      collapsed: false,
-      items: ['sso/integration'],
-    },
+    ...(SSO_ENABLED
+      ? [
+          {
+            type: 'category' as const,
+            label: 'SSO',
+            collapsed: false,
+            items: ['sso/integration'],
+          },
+        ]
+      : []),
     {
       type: 'category',
       label: 'Features',

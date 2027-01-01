@@ -2,6 +2,7 @@ import { themes as prismThemes } from 'prism-react-renderer';
 import type { Config } from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 import * as fs from 'fs';
+import { SSO_ENABLED } from './src/flags';
 // Load .env.development (or .env.production) if present
 const envFile = `.env.${process.env.NODE_ENV || 'development'}`;
 if (fs.existsSync(envFile)) {
@@ -13,8 +14,8 @@ if (fs.existsSync(envFile)) {
 
 const config: Config = {
   customFields: {
-    iosVersion: '0.1.9',
-    androidVersion: '0.1.7',
+    iosVersion: '0.1.18',
+    androidVersion: '0.1.15',
     appStoreUrl: 'https://apps.apple.com/us/app/eidkit-app/id6761855403',
     playStoreUrl: 'https://play.google.com/store/apps/details?id=ro.eidkit.app',
     idpUrl: process.env.DOCUSAURUS_IDP_URL || 'https://idp.eidkit.ro',
@@ -79,11 +80,9 @@ const config: Config = {
         srcDark: 'img/logo-white.svg',
       },
       items: [
-        {
-          to: '/sso',
-          label: 'SSO',
-          position: 'left',
-        },
+        ...(SSO_ENABLED
+          ? [{ to: '/sso', label: 'SSO', position: 'left' as const }]
+          : []),
         {
           type: 'docSidebar',
           sidebarId: 'docsSidebar',
@@ -112,7 +111,7 @@ const config: Config = {
         {
           title: 'Docs',
           items: [
-            { label: 'SSO', to: '/sso' },
+            ...(SSO_ENABLED ? [{ label: 'SSO', to: '/sso' }] : []),
             { label: 'Overview', to: '/docs/overview' },
             { label: 'Ghid rapid', to: '/docs/quickstart' },
           ],

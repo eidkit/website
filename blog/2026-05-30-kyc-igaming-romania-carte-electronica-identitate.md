@@ -16,6 +16,11 @@ keywords:
   - bonus abuse identitate verificata
 ---
 
+import SsoOnly from '@site/src/components/SsoOnly';
+import SsoPausedNotice from '@site/src/components/SsoPausedNotice';
+
+<SsoPausedNotice />
+
 Piața de jocuri de noroc online din România este una dintre cele mai reglementate din Europa. ONJN a emis peste 50 de licențe de Clasa I, peste 90% din pariuri se plasează prin operatori licențiați, iar amenzile și revocările de licențe din ultimul an arată că reglementatorul urmărește îndeaproape conformitatea.
 
 Din iulie 2025, fiecare cetățean român care solicită un act de identitate primește o Carte Electronică de Identitate cu cip NFC. Această tranziție schimbă un lucru concret în fluxul KYC al oricărui operator licențiat ONJN — și nu toți operatorii sunt pregătiți.
@@ -95,7 +100,11 @@ Fiecare autentificare ulterioară — nu doar onboarding-ul — produce aceleaș
 
 Soluțiile de video KYC costă între $0.33 (Didit) și $1.85 (Sumsub Compliance) per verificare reușită. Un operator cu 10.000 de înregistrări noi pe lună plătește între $3.300 și $18.500 lunar doar pentru KYC inițial.
 
+<SsoOnly>
+
 EidKit SSO costă [€0.25 per autentificare reușită](https://eidkit.ro/pricing) — cu nivel de asigurare mai ridicat și cu adresa verificată inclusă. Pentru autentificările recurente — logins repetate ale aceluiași utilizator — costul este identic, ceea ce face modelul favorabil operatorilor cu utilizatori activi frecvent.
+
+</SsoOnly>
 
 ---
 
@@ -113,4 +122,4 @@ Fiecare lună care trece crește procentul de utilizatori ai platformelor de iGa
 
 ---
 
-Dacă ești operator ONJN sau construiești pentru piața de iGaming din România și vrei să discuți cum arată o integrare concretă, [scrie-ne](mailto:hello@eidkit.ro?subject=EidKit%20iGaming). Primele integrări beneficiază de [programul pilot](https://eidkit.ro/pricing).
+Dacă ești operator ONJN sau construiești pentru piața de iGaming din România și vrei să discuți cum arată o integrare concretă, [scrie-ne](mailto:hello@eidkit.ro?subject=EidKit%20iGaming).<SsoOnly> Primele integrări beneficiază de [programul pilot](https://eidkit.ro/pricing).</SsoOnly>

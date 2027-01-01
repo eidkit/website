@@ -6,6 +6,8 @@ import {
   MapPin, BarChart2, Mail,
 } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
+import NoticePage from '../components/NoticePage';
+import { SSO_ENABLED } from '../flags';
 
 // ── Hero ─────────────────────────────────────────────────────────────────────
 
@@ -376,7 +378,31 @@ function FooterCta(): ReactNode {
 
 // ── Page ──────────────────────────────────────────────────────────────────────
 
-export default function PricingPage(): ReactNode {
+function SdkLicensingPage(): ReactNode {
+  return (
+    <NoticePage
+      title={translate({ id: 'pricing.sdk.page.title', message: 'Licențiere SDK' })}
+      description={translate({
+        id: 'pricing.sdk.page.description',
+        message: 'Licențierea SDK-ului EidKit depinde de cazul de utilizare și de volum. Contactează-ne pentru detalii.',
+      })}
+      heading={<Translate id="pricing.sdk.page.heading">Licențiere SDK EidKit</Translate>}
+    >
+      <p>
+        <Translate
+          id="pricing.sdk.page.body"
+          values={{
+            email: <Link href="mailto:hello@eidkit.ro">hello@eidkit.ro</Link>,
+          }}
+        >
+          {'Licențierea SDK-ului depinde de cazul de utilizare și de volum. Scrie-ne la {email} și spune-ne ce construiești.'}
+        </Translate>
+      </p>
+    </NoticePage>
+  );
+}
+
+function PricingPage(): ReactNode {
   return (
     <Layout
       title={translate({ id: 'pricing.page.title', message: 'Prețuri — EidKit SSO' })}
@@ -396,3 +422,5 @@ export default function PricingPage(): ReactNode {
     </Layout>
   );
 }
+
+export default SSO_ENABLED ? PricingPage : SdkLicensingPage;

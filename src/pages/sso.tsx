@@ -5,6 +5,8 @@ import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
 import { QrCode, Smartphone, CreditCard, ShieldCheck, ArrowRight } from 'lucide-react';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
+import NoticePage from '../components/NoticePage';
+import { SSO_ENABLED } from '../flags';
 
 function BrowserFrame({ src }: { src: string }): ReactNode {
   return (
@@ -235,7 +237,36 @@ function DeveloperSection(): ReactNode {
   );
 }
 
-export default function SsoPage(): ReactNode {
+function SsoPausedPage(): ReactNode {
+  return (
+    <NoticePage
+      title={translate({ id: 'sso.paused.page.title', message: 'EidKit SSO este suspendat temporar' })}
+      description={translate({
+        id: 'sso.paused.page.description',
+        message: 'Serviciul EidKit SSO este suspendat temporar. SDK-ul pentru Android și iOS rămâne disponibil.',
+      })}
+      heading={<Translate id="sso.paused.page.heading">EidKit SSO este suspendat temporar</Translate>}
+    >
+      <p>
+        <Translate
+          id="sso.paused.page.body"
+          values={{
+            docs: (
+              <Link to="/docs/overview">
+                <Translate id="sso.paused.page.docs">documentația SDK</Translate>
+              </Link>
+            ),
+            email: <Link href="mailto:hello@eidkit.ro">hello@eidkit.ro</Link>,
+          }}
+        >
+          {'Autentificarea prin EidKit SSO nu este disponibilă momentan. SDK-ul pentru Android și iOS poate fi folosit în continuare: vezi {docs}. Pentru întrebări, scrie-ne la {email}.'}
+        </Translate>
+      </p>
+    </NoticePage>
+  );
+}
+
+function SsoPage(): ReactNode {
   const pocVideoUrl = useBaseUrl('/img/eidkit_poc.mp4');
   return (
     <Layout
@@ -272,3 +303,5 @@ export default function SsoPage(): ReactNode {
     </Layout>
   );
 }
+
+export default SSO_ENABLED ? SsoPage : SsoPausedPage;

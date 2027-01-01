@@ -3,7 +3,11 @@ title: Integrare EidKit SSO
 sidebar_position: 1
 ---
 
+import SsoPausedNotice from '@site/src/components/SsoPausedNotice';
+
 # Integrare EidKit SSO
+
+<SsoPausedNotice />
 
 EidKit SSO este un identity provider OIDC standard. Îl integrezi exact ca Google Sign-In sau Apple Sign-In — un Client ID, un Client Secret, un redirect URI.
 

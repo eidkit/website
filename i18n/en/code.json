@@ -170,5 +170,18 @@
   "pricing.footer.title": { "message": "Ready to integrate ID card authentication?", "description": "Footer CTA title" },
   "pricing.footer.body": { "message": "Write to us and we'll configure your first OIDC client the same day.", "description": "Footer CTA body" },
   "pricing.footer.cta": { "message": "hello@eidkit.ro", "description": "Footer CTA email button" },
-  "pricing.footer.docs": { "message": "Integration docs", "description": "Footer CTA docs button" }
+  "pricing.footer.docs": { "message": "Integration docs", "description": "Footer CTA docs button" },
+  "homepage.hero.title.sdk": { "message": "SDK for reading the Romanian ID card in Android and iOS apps", "description": "Landing page hero title while SSO is disabled" },
+  "homepage.hero.subtitle.sdk": { "message": "Read and verify the electronic ID card over NFC, directly in your mobile app. MAI-signed data, chip authentication and document signing.", "description": "Landing page hero subtitle while SSO is disabled" },
+  "sso.paused.notice.title": { "message": "EidKit SSO is temporarily paused", "description": "SSO paused notice title" },
+  "sso.paused.notice.body": { "message": "The EidKit SSO service is not available at the moment. The SSO information on this page describes the service as it works when active. The Android and iOS SDK is not affected. Questions: {email}.", "description": "SSO paused notice body" },
+  "sso.paused.page.title": { "message": "EidKit SSO is temporarily paused", "description": "Paused SSO page title" },
+  "sso.paused.page.description": { "message": "The EidKit SSO service is temporarily paused. The Android and iOS SDK remains available.", "description": "Paused SSO page meta description" },
+  "sso.paused.page.heading": { "message": "EidKit SSO is temporarily paused", "description": "Paused SSO page heading" },
+  "sso.paused.page.body": { "message": "Authentication through EidKit SSO is not available at the moment. You can still use the Android and iOS SDK: see the {docs}. For questions, write to us at {email}.", "description": "Paused SSO page body" },
+  "sso.paused.page.docs": { "message": "SDK documentation", "description": "Paused SSO page docs link" },
+  "pricing.sdk.page.title": { "message": "SDK licensing", "description": "SDK licensing page title" },
+  "pricing.sdk.page.description": { "message": "EidKit SDK licensing depends on your use case and volume. Contact us for details.", "description": "SDK licensing page meta description" },
+  "pricing.sdk.page.heading": { "message": "EidKit SDK licensing", "description": "SDK licensing page heading" },
+  "pricing.sdk.page.body": { "message": "SDK licensing depends on your use case and volume. Write to us at {email} and tell us what you are building.", "description": "SDK licensing page body" }
 }

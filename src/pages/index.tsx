@@ -6,6 +6,7 @@ import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
 import { IdCard, FileSignature, ShieldCheck } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { SSO_ENABLED } from '../flags';
 
 // Official Android robot SVG (Google brand asset, simple flat version)
 function AndroidIcon({ size = 20 }: { size?: number }) {
@@ -79,21 +80,39 @@ function Hero(): ReactNode {
             <img src={logoUrl} alt="EidKit" height={48} />
           </div>
           <h1 className="hero__title">
-            <Translate id="homepage.hero.title">
-              Autentificare și citire CEI pentru aplicații și instituții
-            </Translate>
+            {SSO_ENABLED ? (
+              <Translate id="homepage.hero.title">
+                Autentificare și citire CEI pentru aplicații și instituții
+              </Translate>
+            ) : (
+              <Translate id="homepage.hero.title.sdk">
+                SDK pentru citirea CEI în aplicații Android și iOS
+              </Translate>
+            )}
           </h1>
           <p className="hero__subtitle">
-            <Translate id="homepage.hero.subtitle">
-              Adaugă „Login cu buletinul electronic" pe site-ul tău sau integrează SDK-ul direct
-              în aplicația mobilă. Date verificate de MAI, fără parole, fără formulare.
-            </Translate>
+            {SSO_ENABLED ? (
+              <Translate id="homepage.hero.subtitle">
+                Adaugă „Login cu buletinul electronic" pe site-ul tău sau integrează SDK-ul direct
+                în aplicația mobilă. Date verificate de MAI, fără parole, fără formulare.
+              </Translate>
+            ) : (
+              <Translate id="homepage.hero.subtitle.sdk">
+                Citește și verifică buletinul electronic prin NFC, direct în aplicația ta mobilă.
+                Date semnate de MAI, autentificarea cipului și semnarea documentelor.
+              </Translate>
+            )}
           </p>
           <div>
-            <Link className="button button--lg button--hero-primary" to="/sso">
-              <Translate id="homepage.hero.cta.sso">Autentificare SSO</Translate>
-            </Link>
-            <Link className="button button--lg button--hero-secondary" to="/docs/overview">
+            {SSO_ENABLED && (
+              <Link className="button button--lg button--hero-primary" to="/sso">
+                <Translate id="homepage.hero.cta.sso">Autentificare SSO</Translate>
+              </Link>
+            )}
+            <Link
+              className={`button button--lg ${SSO_ENABLED ? 'button--hero-secondary' : 'button--hero-primary'}`}
+              to="/docs/overview"
+            >
               <Translate id="homepage.hero.cta.docs">Integrează SDK-ul</Translate>
             </Link>
           </div>

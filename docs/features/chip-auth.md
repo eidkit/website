@@ -6,8 +6,11 @@ sidebar_position: 4
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
+import SsoPausedNotice from '@site/src/components/SsoPausedNotice';
 
 # Autentificare prin cip
+
+<SsoPausedNotice />
 
 Chip Authentication (CA, BSI TR-03110) leagă criptografic identitatea MAI-semnată de cipul fizic al cardului. Este obligatorie pentru orice flux de verificare server-side (SSO).
 

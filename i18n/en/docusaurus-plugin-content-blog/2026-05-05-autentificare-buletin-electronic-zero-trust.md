@@ -17,6 +17,10 @@ keywords:
   - split proof attack eID
 ---
 
+import SsoPausedNotice from '@site/src/components/SsoPausedNotice';
+
+<SsoPausedNotice />
+
 When an engineer integrates CEI reading for the first time and sees that passive authentication verifies data against the MAI certificate while active authentication confirms the chip can sign a challenge, the natural conclusion is that everything is in order. Two independent checks, both passing, so the card is genuine and the data is correct.
 
 The conclusion is reasonable. It is wrong.

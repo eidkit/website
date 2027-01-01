@@ -168,5 +168,18 @@
   "pricing.footer.title": { "message": "Gata să integrezi autentificarea cu buletinul?", "description": "Footer CTA title" },
   "pricing.footer.body": { "message": "Scrie-ne și îți configurăm primul client OIDC în aceeași zi.", "description": "Footer CTA body" },
   "pricing.footer.cta": { "message": "hello@eidkit.ro", "description": "Footer CTA email button" },
-  "pricing.footer.docs": { "message": "Documentație integrare", "description": "Footer CTA docs button" }
+  "pricing.footer.docs": { "message": "Documentație integrare", "description": "Footer CTA docs button" },
+  "homepage.hero.title.sdk": { "message": "SDK pentru citirea CEI în aplicații Android și iOS", "description": "Landing page hero title while SSO is disabled" },
+  "homepage.hero.subtitle.sdk": { "message": "Citește și verifică buletinul electronic prin NFC, direct în aplicația ta mobilă. Date semnate de MAI, autentificarea cipului și semnarea documentelor.", "description": "Landing page hero subtitle while SSO is disabled" },
+  "sso.paused.notice.title": { "message": "EidKit SSO este suspendat temporar", "description": "SSO paused notice title" },
+  "sso.paused.notice.body": { "message": "Serviciul EidKit SSO nu este disponibil momentan. Informațiile despre SSO de pe această pagină descriu serviciul așa cum funcționează când este activ. SDK-ul pentru Android și iOS nu este afectat. Întrebări: {email}.", "description": "SSO paused notice body" },
+  "sso.paused.page.title": { "message": "EidKit SSO este suspendat temporar", "description": "Paused SSO page title" },
+  "sso.paused.page.description": { "message": "Serviciul EidKit SSO este suspendat temporar. SDK-ul pentru Android și iOS rămâne disponibil.", "description": "Paused SSO page meta description" },
+  "sso.paused.page.heading": { "message": "EidKit SSO este suspendat temporar", "description": "Paused SSO page heading" },
+  "sso.paused.page.body": { "message": "Autentificarea prin EidKit SSO nu este disponibilă momentan. SDK-ul pentru Android și iOS poate fi folosit în continuare: vezi {docs}. Pentru întrebări, scrie-ne la {email}.", "description": "Paused SSO page body" },
+  "sso.paused.page.docs": { "message": "documentația SDK", "description": "Paused SSO page docs link" },
+  "pricing.sdk.page.title": { "message": "Licențiere SDK", "description": "SDK licensing page title" },
+  "pricing.sdk.page.description": { "message": "Licențierea SDK-ului EidKit depinde de cazul de utilizare și de volum. Contactează-ne pentru detalii.", "description": "SDK licensing page meta description" },
+  "pricing.sdk.page.heading": { "message": "Licențiere SDK EidKit", "description": "SDK licensing page heading" },
+  "pricing.sdk.page.body": { "message": "Licențierea SDK-ului depinde de cazul de utilizare și de volum. Scrie-ne la {email} și spune-ne ce construiești.", "description": "SDK licensing page body" }
 }
