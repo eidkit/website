@@ -14,7 +14,8 @@
         <updated>2026-05-30T00:00:00.000Z</updated>
         <summary type="html"><![CDATA[Noua carte electronică de identitate schimbă fundamental fluxul KYC pentru operatorii licențiați ONJN. Adresa nu mai apare pe cardul fizic, video KYC-ul are limite clare, iar cipul oferă ceva ce nicio altă soluție nu poate: identitate verificată criptografic de MAI la fiecare autentificare.
 ]]></summary>
-        <content type="html"><![CDATA[<p>Piața de jocuri de noroc online din România este una dintre cele mai reglementate din Europa. ONJN a emis peste 50 de licențe de Clasa I, peste 90% din pariuri se plasează prin operatori licențiați, iar amenzile și revocările de licențe din ultimul an arată că reglementatorul urmărește îndeaproape conformitatea.</p>
+        <content type="html"><![CDATA[<div class="theme-admonition theme-admonition-warning admonition_xJq3 alert alert--warning"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"></path></svg></span>EidKit SSO este suspendat temporar</div><div class="admonitionContent_BuS1"><p>Serviciul EidKit SSO nu este disponibil momentan. Informațiile despre SSO de pe această pagină descriu serviciul așa cum funcționează când este activ. SDK-ul pentru Android și iOS nu este afectat. Întrebări: <a href="mailto:hello@eidkit.ro" target="_blank" rel="noopener noreferrer">hello@eidkit.ro</a>.</p></div></div>
+<p>Piața de jocuri de noroc online din România este una dintre cele mai reglementate din Europa. ONJN a emis peste 50 de licențe de Clasa I, peste 90% din pariuri se plasează prin operatori licențiați, iar amenzile și revocările de licențe din ultimul an arată că reglementatorul urmărește îndeaproape conformitatea.</p>
 <p>Din iulie 2025, fiecare cetățean român care solicită un act de identitate primește o Carte Electronică de Identitate cu cip NFC. Această tranziție schimbă un lucru concret în fluxul KYC al oricărui operator licențiat ONJN — și nu toți operatorii sunt pregătiți.</p>
 <hr>
 <h2 class="anchor anchorWithStickyNavbar_LWe7" id="ce-s-a-schimbat-concret">Ce s-a schimbat concret<a href="https://eidkit.ro/blog/kyc-igaming-romania-carte-electronica-identitate#ce-s-a-schimbat-concret" class="hash-link" aria-label="Direct link to Ce s-a schimbat concret" title="Direct link to Ce s-a schimbat concret">​</a></h2>
@@ -62,7 +63,7 @@
 <hr>
 <h2 class="anchor anchorWithStickyNavbar_LWe7" id="costul-per-verificare">Costul per verificare<a href="https://eidkit.ro/blog/kyc-igaming-romania-carte-electronica-identitate#costul-per-verificare" class="hash-link" aria-label="Direct link to Costul per verificare" title="Direct link to Costul per verificare">​</a></h2>
 <p>Soluțiile de video KYC costă între $0.33 (Didit) și $1.85 (Sumsub Compliance) per verificare reușită. Un operator cu 10.000 de înregistrări noi pe lună plătește între $3.300 și $18.500 lunar doar pentru KYC inițial.</p>
-<p>EidKit SSO costă <a href="https://eidkit.ro/pricing" target="_blank" rel="noopener noreferrer">€0.25 per autentificare reușită</a> — cu nivel de asigurare mai ridicat și cu adresa verificată inclusă. Pentru autentificările recurente — logins repetate ale aceluiași utilizator — costul este identic, ceea ce face modelul favorabil operatorilor cu utilizatori activi frecvent.</p>
+<!-- -->
 <hr>
 <h2 class="anchor anchorWithStickyNavbar_LWe7" id="calendarul-de-adoptare-cei">Calendarul de adoptare CEI<a href="https://eidkit.ro/blog/kyc-igaming-romania-carte-electronica-identitate#calendarul-de-adoptare-cei" class="hash-link" aria-label="Direct link to Calendarul de adoptare CEI" title="Direct link to Calendarul de adoptare CEI">​</a></h2>
 <p>Câteva repere concrete:</p>
@@ -75,7 +76,7 @@
 </ul>
 <p>Fiecare lună care trece crește procentul de utilizatori ai platformelor de iGaming care dețin CEI ca singurul lor act de identitate valid.</p>
 <hr>
-<p>Dacă ești operator ONJN sau construiești pentru piața de iGaming din România și vrei să discuți cum arată o integrare concretă, <a href="mailto:hello@eidkit.ro?subject=EidKit%20iGaming" target="_blank" rel="noopener noreferrer">scrie-ne</a>. Primele integrări beneficiază de <a href="https://eidkit.ro/pricing" target="_blank" rel="noopener noreferrer">programul pilot</a>.</p>]]></content>
+<p>Dacă ești operator ONJN sau construiești pentru piața de iGaming din România și vrei să discuți cum arată o integrare concretă, <a href="mailto:hello@eidkit.ro?subject=EidKit%20iGaming" target="_blank" rel="noopener noreferrer">scrie-ne</a>.</p>]]></content>
         <author>
             <name>Cătălin Toma</name>
             <uri>https://linkedin.com/company/eidkit</uri>
@@ -96,7 +97,8 @@
         <updated>2026-05-05T00:00:00.000Z</updated>
         <summary type="html"><![CDATA[Autentificarea pasivă dovedește că datele sunt semnate de MAI. Autentificarea activă dovedește că cipul poate semna un challenge. Dar cele două verificări sunt independente — și asta deschide un vector de atac real. Iată ce înseamnă autentificarea cu adevărat sigură pe CEI.
 ]]></summary>
-        <content type="html"><![CDATA[<p>Când un inginer integrează citirea CEI pentru prima dată și vede că autentificarea pasivă verifică datele față de certificatul MAI, iar autentificarea activă confirmă că cipul poate semna un challenge, concluzia naturală este că totul e în ordine. Două verificări independente, amândouă trecute, deci cardul este autentic și datele sunt corecte.</p>
+        <content type="html"><![CDATA[<div class="theme-admonition theme-admonition-warning admonition_xJq3 alert alert--warning"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"></path></svg></span>EidKit SSO este suspendat temporar</div><div class="admonitionContent_BuS1"><p>Serviciul EidKit SSO nu este disponibil momentan. Informațiile despre SSO de pe această pagină descriu serviciul așa cum funcționează când este activ. SDK-ul pentru Android și iOS nu este afectat. Întrebări: <a href="mailto:hello@eidkit.ro" target="_blank" rel="noopener noreferrer">hello@eidkit.ro</a>.</p></div></div>
+<p>Când un inginer integrează citirea CEI pentru prima dată și vede că autentificarea pasivă verifică datele față de certificatul MAI, iar autentificarea activă confirmă că cipul poate semna un challenge, concluzia naturală este că totul e în ordine. Două verificări independente, amândouă trecute, deci cardul este autentic și datele sunt corecte.</p>
 <p>Concluzia este rezonabilă. Și este greșită.</p>
 <hr>
 <h2 class="anchor anchorWithStickyNavbar_LWe7" id="cele-două-verificări-și-ce-dovedesc-fiecare">Cele două verificări și ce dovedesc fiecare<a href="https://eidkit.ro/blog/autentificare-buletin-electronic-zero-trust#cele-dou%C4%83-verific%C4%83ri-%C8%99i-ce-dovedesc-fiecare" class="hash-link" aria-label="Direct link to Cele două verificări și ce dovedesc fiecare" title="Direct link to Cele două verificări și ce dovedesc fiecare">​</a></h2>

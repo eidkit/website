@@ -14,7 +14,8 @@
         <updated>2026-05-30T00:00:00.000Z</updated>
         <summary type="html"><![CDATA[Romania's new electronic identity card fundamentally changes the KYC flow for ONJN-licensed operators. The address no longer appears on the physical card, video KYC has structural limits, and the chip offers something no other solution can: cryptographically MAI-verified identity at every authentication.
 ]]></summary>
-        <content type="html"><![CDATA[<p>Romania's online gambling market is one of the most regulated in Europe. ONJN has issued over 50 Class I licenses, the channelization rate exceeds 90%, and the fines and license revocations of the past year show the regulator is watching closely.</p>
+        <content type="html"><![CDATA[<div class="theme-admonition theme-admonition-warning admonition_xJq3 alert alert--warning"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"></path></svg></span>EidKit SSO is temporarily paused</div><div class="admonitionContent_BuS1"><p>The EidKit SSO service is not available at the moment. The SSO information on this page describes the service as it works when active. The Android and iOS SDK is not affected. Questions: <a href="mailto:hello@eidkit.ro" target="_blank" rel="noopener noreferrer">hello@eidkit.ro</a>.</p></div></div>
+<p>Romania's online gambling market is one of the most regulated in Europe. ONJN has issued over 50 Class I licenses, the channelization rate exceeds 90%, and the fines and license revocations of the past year show the regulator is watching closely.</p>
 <p>Since July 2025, every Romanian citizen requesting an identity document receives an Electronic Identity Card (CEI) with an NFC chip. This transition changes one concrete thing in the KYC flow of any ONJN-licensed operator — and not all operators are prepared.</p>
 <hr>
 <h2 class="anchor anchorWithStickyNavbar_LWe7" id="what-has-actually-changed">What Has Actually Changed<a href="https://eidkit.ro/en/blog/kyc-igaming-romania-carte-electronica-identitate#what-has-actually-changed" class="hash-link" aria-label="Direct link to What Has Actually Changed" title="Direct link to What Has Actually Changed">​</a></h2>
@@ -62,7 +63,7 @@
 <hr>
 <h2 class="anchor anchorWithStickyNavbar_LWe7" id="cost-per-verification">Cost Per Verification<a href="https://eidkit.ro/en/blog/kyc-igaming-romania-carte-electronica-identitate#cost-per-verification" class="hash-link" aria-label="Direct link to Cost Per Verification" title="Direct link to Cost Per Verification">​</a></h2>
 <p>Video KYC solutions cost between $0.33 (Didit) and $1.85 (Sumsub Compliance) per successful verification. An operator with 10,000 new registrations per month pays between $3,300 and $18,500 monthly just for initial KYC.</p>
-<p>EidKit SSO costs <a href="https://eidkit.ro/en/pricing" target="_blank" rel="noopener noreferrer">€0.25 per successful authentication</a> — with a higher assurance level and verified address included. For recurring authentications — repeated logins of the same user — the cost is identical, making the model favorable for operators with frequently active users.</p>
+<!-- -->
 <hr>
 <h2 class="anchor anchorWithStickyNavbar_LWe7" id="the-cei-adoption-timeline">The CEI Adoption Timeline<a href="https://eidkit.ro/en/blog/kyc-igaming-romania-carte-electronica-identitate#the-cei-adoption-timeline" class="hash-link" aria-label="Direct link to The CEI Adoption Timeline" title="Direct link to The CEI Adoption Timeline">​</a></h2>
 <p>Some concrete milestones:</p>
@@ -75,7 +76,7 @@
 </ul>
 <p>Every month that passes increases the percentage of iGaming platform users who hold a CEI as their only valid identity document.</p>
 <hr>
-<p>If you're an ONJN operator or building for the Romanian iGaming market and want to discuss what a concrete integration looks like, <a href="mailto:hello@eidkit.ro?subject=EidKit%20iGaming" target="_blank" rel="noopener noreferrer">write to us</a>. First integrations benefit from our <a href="https://eidkit.ro/en/pricing" target="_blank" rel="noopener noreferrer">pilot program</a>.</p>]]></content>
+<p>If you're an ONJN operator or building for the Romanian iGaming market and want to discuss what a concrete integration looks like, <a href="mailto:hello@eidkit.ro?subject=EidKit%20iGaming" target="_blank" rel="noopener noreferrer">write to us</a>.</p>]]></content>
         <author>
             <name>Cătălin Toma</name>
             <uri>https://linkedin.com/company/eidkit</uri>
@@ -96,7 +97,8 @@
         <updated>2026-05-05T00:00:00.000Z</updated>
         <summary type="html"><![CDATA[Passive authentication proves the data was signed by MAI. Active authentication proves the chip can sign a challenge. But the two checks are independent — and that opens a real attack vector. Here is what genuinely secure CEI authentication looks like.
 ]]></summary>
-        <content type="html"><![CDATA[<p>When an engineer integrates CEI reading for the first time and sees that passive authentication verifies data against the MAI certificate while active authentication confirms the chip can sign a challenge, the natural conclusion is that everything is in order. Two independent checks, both passing, so the card is genuine and the data is correct.</p>
+        <content type="html"><![CDATA[<div class="theme-admonition theme-admonition-warning admonition_xJq3 alert alert--warning"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"></path></svg></span>EidKit SSO is temporarily paused</div><div class="admonitionContent_BuS1"><p>The EidKit SSO service is not available at the moment. The SSO information on this page describes the service as it works when active. The Android and iOS SDK is not affected. Questions: <a href="mailto:hello@eidkit.ro" target="_blank" rel="noopener noreferrer">hello@eidkit.ro</a>.</p></div></div>
+<p>When an engineer integrates CEI reading for the first time and sees that passive authentication verifies data against the MAI certificate while active authentication confirms the chip can sign a challenge, the natural conclusion is that everything is in order. Two independent checks, both passing, so the card is genuine and the data is correct.</p>
 <p>The conclusion is reasonable. It is wrong.</p>
 <hr>
 <h2 class="anchor anchorWithStickyNavbar_LWe7" id="the-two-checks-and-what-each-actually-proves">The Two Checks and What Each Actually Proves<a href="https://eidkit.ro/en/blog/electronic-id-authentication-zero-trust#the-two-checks-and-what-each-actually-proves" class="hash-link" aria-label="Direct link to The Two Checks and What Each Actually Proves" title="Direct link to The Two Checks and What Each Actually Proves">​</a></h2>
